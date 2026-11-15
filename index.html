@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="cfio-endpoint" content="https://dice-derby.nakamido.workers.dev">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ダイスダービー | DICE DERBY</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=b30ebda">
+</head>
+<body>
+
+<!-- ===== ホーム ===== -->
+<section id="screen-home" class="screen active">
+  <div class="stadium-bg"></div>
+  <div class="hero">
+    <div class="logo-emoji">🏇</div>
+    <h1 class="logo">DICE DERBY</h1>
+    <div class="logo-sub">ダイスダービー — リアルタイム競馬ベッティング</div>
+    <div class="hero-card">
+      <input id="name-input" maxlength="12" placeholder="なまえを入力">
+      <button id="btn-create" class="btn btn-gold">🏆 部屋を作る</button>
+      <div class="join-row">
+        <input id="code-input" maxlength="4" placeholder="コード">
+        <button id="btn-join" class="btn btn-green">参加する</button>
+      </div>
+      <p id="home-error" class="error-msg"></p>
+    </div>
+    <p class="hero-hint">2d6の出目が馬を走らせる。走っている間に賭けろ！</p>
+  </div>
+</section>
+
+<!-- ===== ロビー ===== -->
+<section id="screen-lobby" class="screen">
+  <div class="stadium-bg"></div>
+  <div class="lobby-card">
+    <h2>出走前パドック</h2>
+    <div class="room-code-label">部屋コード</div>
+    <div id="lobby-code" class="room-code">----</div>
+    <ul id="lobby-players" class="lobby-players"></ul>
+    <div id="host-controls" class="host-controls hidden">
+      <label>レース数
+        <select id="races-select">
+          <option value="1">1レース</option>
+          <option value="2">2レース</option>
+          <option value="3" selected>3レース</option>
+          <option value="4">4レース</option>
+          <option value="5">5レース</option>
+        </select>
+      </label>
+      <button id="btn-start" class="btn btn-gold">🏁 レース開始！</button>
+    </div>
+    <p id="guest-wait" class="hint hidden">ホストの開始を待っています…</p>
+    <button id="btn-leave" class="btn-text">部屋を出る</button>
+  </div>
+</section>
+
+<!-- ===== レース ===== -->
+<section id="screen-race" class="screen">
+  <header id="race-header">
+    <div id="race-title">第1レース</div>
+    <div id="dice-panel">
+      <div class="die" id="die1"></div>
+      <div class="die" id="die2"></div>
+      <div id="roll-info"><span class="roll-total"></span><span class="roll-desc">出走を待っています</span></div>
+    </div>
+    <div id="bet-status" class="bet-open">ベット受付中</div>
+    <button id="btn-odds" class="btn-icon" title="ライブ勝率の表示切替">📊</button>
+    <button id="btn-sound" class="btn-icon" title="サウンド">🔊</button>
+  </header>
+
+  <div id="track-wrap">
+    <div id="track"></div>
+    <div id="photo-flash"></div>
+  </div>
+
+  <div id="announcer"><span id="announcer-text">🎤 まもなく出走です…</span></div>
+
+  <div id="race-lower">
+    <div id="board-wrap">
+      <div id="token-tray-wrap">
+        <span class="tray-label">あなたのチップ</span>
+        <div id="token-tray"></div>
+        <span class="tray-hint">チップを選んで盤面へ！(配当 = チップ×倍率 / 相乗りは山分け)</span>
+      </div>
+      <div id="card-panel" class="hidden"></div>
+      <div id="board"></div>
+      <div class="props-title">🥊 マッチレース <span class="props-sub">一騎打ち・どちらか片方だけに賭けられます</span></div>
+      <div id="match-board"></div>
+      <div class="props-title">⭐ スペシャルベット</div>
+      <div id="props-board"></div>
+    </div>
+    <aside id="players-panel">
+      <h3>💰 リーダーボード</h3>
+      <ul id="players-list"></ul>
+    </aside>
+  </div>
+
+  <!-- 能力カードのドラフト -->
+  <div id="draft-overlay" class="hidden">
+    <div id="draft-box">
+      <h2 id="draft-title">第1レース</h2>
+      <p class="draft-lead">能力カードを1枚選んでください</p>
+      <div id="draft-cards"></div>
+      <div id="draft-status"></div>
+    </div>
+  </div>
+
+  <!-- 演出オーバーレイ -->
+  <div id="banner" class="hidden"></div>
+  <div id="modal-overlay" class="hidden">
+    <div id="result-modal"></div>
+  </div>
+  <div id="confetti-layer"></div>
+</section>
+
+<div id="toast"></div>
+
+<script src="socket.io/socket.io.js?v=b30ebda"></script>
+<script src="client.js?v=b30ebda"></script>
+</body>
+</html>
