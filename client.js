@@ -591,6 +591,7 @@ function announceRoll(r) {
 
 // ===== レース進行 =====
 socket.on('raceStart', (state) => {
+  if (state.raceNo === 1) window.kazoe?.('play'); // 遊ばれた回数
   players = state.players;
   racing = true;
   betsLocked = false;
